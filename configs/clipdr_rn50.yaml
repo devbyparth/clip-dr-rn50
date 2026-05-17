@@ -1,0 +1,59 @@
+seed: 42
+
+dataset:
+  training: EyePAC
+  testing: EyePAC
+  datasets:
+    APTOS:
+      images_dir: images/APTOS
+      train_split: splits/APTOS_train.txt
+      val_split: splits/APTOS_val.txt
+      test_split: splits/APTOS_test.txt
+    DeepDRiD_Regular:
+      images_dir: images/DeepDRiD_Regular
+      train_split: splits/DeepDRiD_Regular_train.txt
+      val_split: splits/DeepDRiD_Regular_val.txt
+      test_split: splits/DeepDRiD_Regular_test.txt
+    DeepDRiD_UltraWidefield:
+      images_dir: images/DeepDRiD_UltraWidefield
+      train_split: splits/DeepDRiD_UltraWidefield_train.txt
+      val_split: splits/DeepDRiD_UltraWidefield_val.txt
+      test_split: splits/DeepDRiD_UltraWidefield_test.txt
+    EyePAC:
+      images_dir: images/EyePAC
+      train_split: splits/EyePAC_train.txt
+      val_split: splits/EyePAC_val.txt
+      test_split: splits/EyePAC_test.txt
+
+training:
+  num_epochs: 1
+  batch_size: 64
+  learning_rate: 1e-4
+  image_size: 224
+  embedding_dim: 256
+  dropout_rate: 0.25
+  optimizer: Adam
+  early_stopping_patience: 7
+  grad_clip: 1.0
+
+loss:
+  lambda_rank: 1.0
+  lambda_kl: 1.0
+  lambda_ce: 1.0
+
+model:
+  clip_backbone: RN50
+  clip_embed_dim: 1024
+  clip_conv_dim: 2048
+  num_classes: 5
+  class_names:
+    - No DR
+    - Mild NPDR
+    - Moderate NPDR
+    - Severe NPDR
+    - PDR
+
+paths:
+  checkpoints: checkpoints
+  logs: logs
+
